@@ -5,3 +5,6 @@
 - [x] Keep server-rendered React with the supported TanStack Router; document self-hosting limitation rather than replacing the framework.
 - [x] Verify navigation, project details and mobile layout.
 - [x] Replace all image asset pointers with original image files and verify rendering.
+- [ ] Lead the portfolio with the two published Comeasy apps, clearly attribute retained client projects, and archive removed entries.
+- [ ] Add the six-entry Work structure, homepage proof links, retained case labels, and old-URL redirects.
+- [ ] Verify desktop and mobile views, links, redirects, metadata, and attribution tests.

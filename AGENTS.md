@@ -13,4 +13,5 @@
 - Keep TanStack Start and TanStack Router for server-rendered React; the platform bootstrap depends on them and React Router cannot replace them.
 - Shared agency navigation, footer and presentation blocks live in `src/components/agency.tsx`, with separate file-based content routes for independently shareable pages.
 - Store imported portfolio content in a browser-safe data module and import image files directly from src/assets; this keeps SSR deterministic and allows the site to ship its own images.
+- Keep unpublished project records isolated in an unimported archive module, and redirect their former case-study slugs to the Work index.
 - Contact enquiries post directly to FormSubmit (free, no key) addressed to the agency email; the first submission triggers a one-time activation email that must be confirmed.
