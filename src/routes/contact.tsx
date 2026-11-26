@@ -5,7 +5,7 @@ import {PageHeading,metadata} from '@/components/agency';
 import {contact} from '@/data/projects';
 import {Button} from '@/components/ui/button';
 
-export const Route=createFileRoute('/contact')({head:()=>metadata('Start your Shopify project','Talk to Comeasy about your Shopify store, custom app, integration, migration or growth project.'),component:Contact});
+export const Route=createFileRoute('/contact')({head:()=>metadata({title:'Start your Shopify project',description:'Talk to Comeasy about your Shopify store, custom app, integration, migration or growth project.',path:'/contact'}),component:Contact});
 
 type Status='idle'|'sending'|'sent'|'error';
 
