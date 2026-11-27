@@ -18,7 +18,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <meta name="robots" content="noindex" />
       <div className="container page-heading reveal">
         <div className="eyebrow"><span className="status-dot" />404</div>
@@ -129,6 +129,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <a href="#main" className="skip-link">Skip to main content</a>
       <Header />
       <Outlet />
       <Footer />

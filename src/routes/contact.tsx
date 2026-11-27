@@ -41,7 +41,7 @@ function Contact(){
       setStatus('error');
     }
   }
-  return <main>
+  return <main id="main" tabIndex={-1}>
     <PageHeading label="Let’s talk" title="What’s your next big idea?" description="A store to build. A problem to solve. A business to grow. Tell us what you have in mind."/>
     <div className="container contact-grid">
       <div className="contact-details">
