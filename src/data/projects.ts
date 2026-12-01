@@ -18,7 +18,7 @@ export type Project = {
   published: boolean;
   image?: string;
   summary?: string;
-  tile?: 'wholesale-tiers';
+  tile?: { labels: [string, string, string]; highlightIndex: number };
   externalOnly?: boolean;
 };
 
@@ -37,6 +37,7 @@ export const projects: Project[] = [
     attribution: 'product',
     published: true,
     image: imageCodRules,
+    tile: { labels: ['Location', 'Product', 'Order value'], highlightIndex: 0 },
   },
   {
     slug: 'wholesale-tiers',
@@ -50,7 +51,7 @@ export const projects: Project[] = [
     links: ['https://apps.shopify.com/wholesale-pricing-2'],
     attribution: 'product',
     published: true,
-    tile: 'wholesale-tiers',
+    tile: { labels: ['VIP', 'Wholesale', 'B2B'], highlightIndex: 1 },
     externalOnly: true,
   },
   {

@@ -18,3 +18,4 @@
 - Site URL and absolute-URL helpers live in src/lib/site.ts; every route head uses metadata({title,description,path}) so canonical, Open Graph and Twitter tags stay consistent, and sitemap.xml is a server route derived from publishedProjects.
 
 - ServiceGrid is a shared semantic capability index; callers choose h2 or h3 to preserve each page’s heading hierarchy.
+- App card artwork comes from the optional project tile configuration through ProductTile; case pages continue to use the project image.
