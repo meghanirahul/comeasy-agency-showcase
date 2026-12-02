@@ -154,7 +154,7 @@ html{scroll-padding-top:92px;} :target,#main{scroll-margin-top:92px;}
 .detail-sidebar h3{font-size:var(--text-body-sm);margin-bottom:20px;}
 .detail-tags{display:flex;flex-wrap:wrap;gap:8px;}
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:90px;padding-bottom:90px;}
-.contact-details h3{font-size:var(--text-label);text-transform:uppercase;margin:0 0 12px;color:var(--muted-foreground);}
+.contact-details h2{font-size:var(--text-label);text-transform:uppercase;margin:0 0 12px;color:var(--muted-foreground);}
 .contact-details a{font-size:var(--text-body);display:block;overflow-wrap:anywhere;}
 .contact-details a.booking-link{display:inline-flex;align-items:center;gap:8px;font-size:var(--text-body-sm);white-space:nowrap;overflow-wrap:normal;}
 .form-success{color:var(--foreground);font-weight:600;}
@@ -163,10 +163,17 @@ html{scroll-padding-top:92px;} :target,#main{scroll-margin-top:92px;}
 .contact-form{display:grid;gap:24px;}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
 .form-field{display:flex;flex-direction:column;gap:10px;font-size:var(--text-caption);font-weight:600;}
-.form-field :is(input,textarea,select){background:var(--secondary);padding:14px 15px;border:var(--border-hairline);border-radius:var(--radius-tag);width:100%;font:inherit;font-size:var(--text-body-sm);font-weight:400;transition:border-color var(--duration-fast) var(--ease-out);}
+.form-field :is(input,textarea,select){background:var(--secondary);padding:14px 15px;border:var(--border-hairline);border-radius:var(--radius-tag);width:100%;min-width:0;min-height:44px;font:inherit;font-size:var(--text-body);font-weight:400;transition:border-color var(--duration-fast) var(--ease-out);}
 .form-field :focus{border-color:var(--foreground);}
 .form-field textarea{resize:vertical;min-height:140px;}
 .form-note{font-size:var(--text-caption);color:var(--muted-foreground);line-height:1.8;}
+.contact-form .form-note a{color:var(--foreground);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;}
+.contact-form .form-error{color:var(--foreground);}
+.contact-form,.field-row,.form-field{min-width:0;}
+.agency-field{display:flex;align-items:center;gap:12px;min-height:44px;font-size:var(--text-body-sm);line-height:1.6;}
+.agency-checkbox{width:44px;height:44px;border:var(--border-hairline);box-shadow:none;}
+.agency-checkbox:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;box-shadow:none;}
+.brief-status:empty{display:none;}
 .legal-section{padding-bottom:var(--space-section);}
 .prose-legal{max-width:72ch;font-size:var(--text-body);line-height:1.85;overflow-wrap:anywhere;}
 .prose-legal h2{font-size:var(--text-h3);font-weight:600;line-height:1.4;margin:40px 0 16px;}
