@@ -12,4 +12,4 @@
 
 - [x] Update Selected work heading and shared app tiles; verify crops, pages and image weight.
 - [x] Migrate the existing app privacy policy to /privacy, link it in the footer and sitemap, and verify it.
-- [ ] Update the contact project brief and verify mocked delivery states, keyboard use and four screen widths.
+- [x] Update the contact project brief and verify mocked delivery states, keyboard use and four screen widths.
