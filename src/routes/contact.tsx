@@ -5,13 +5,15 @@ import {PageHeading,metadata} from '@/components/agency';
 import {contact} from '@/data/projects';
 import {Button} from '@/components/ui/button';
 import {Checkbox} from '@/components/ui/checkbox';
-import {briefSchema,projectBriefPayload,projectTypes,platforms,timelines,budgets} from '@/lib/project-brief';
+import {briefSchema,projectBriefPayload,projectTypeFromQuery,projectTypes,platforms,timelines,budgets} from '@/lib/project-brief';
 
-export const Route=createFileRoute('/contact')({head:()=>metadata({title:'Start your Shopify project',description:'Talk to Comeasy about your Shopify store, custom app, integration, migration or growth project.',path:'/contact'}),component:Contact});
+export const Route=createFileRoute('/contact')({validateSearch:(search:{type?:unknown})=>typeof search.type==='string'?{type:search.type}:{},head:()=>metadata({title:'Start your Shopify project',description:'Talk to Comeasy about your Shopify store, custom app, integration, migration or growth project.',path:'/contact'}),component:Contact});
 
 type Status='idle'|'sending'|'sent'|'error';
 
 function Contact(){
+  const {type}=Route.useSearch();
+  const preselectedService=projectTypeFromQuery(type);
   const [status,setStatus]=useState<Status>('idle');
   const [agency,setAgency]=useState(false);
   const submitting=useRef(false);
@@ -70,7 +72,7 @@ function Contact(){
           <label className="form-field">Company or brand (optional)<input name="company" autoComplete="organization" maxLength={200}/></label>
           <label className="form-field">Store or website URL (optional)<input name="store" type="url" autoComplete="url" placeholder="https://yourbrand.com" maxLength={2048}/></label>
         </div>
-        <label className="form-field">Project type (required)<select name="service" required aria-required="true" defaultValue=""><option value="" disabled>Choose one</option>{projectTypes.map(option=><option key={option}>{option}</option>)}</select></label>
+        <label className="form-field">Project type (required)<select key={preselectedService??'none'} name="service" required aria-required="true" defaultValue={preselectedService??''}><option value="" disabled>Choose one</option>{projectTypes.map(option=><option key={option}>{option}</option>)}</select></label>
         <div className="field-row">
           <label className="form-field">Current platform (optional)<select name="platform" defaultValue=""><option value="">Choose one</option>{platforms.map(option=><option key={option}>{option}</option>)}</select></label>
           <label className="form-field">Timeline (optional)<select name="timeline" defaultValue=""><option value="">Choose one</option>{timelines.map(option=><option key={option}>{option}</option>)}</select></label>

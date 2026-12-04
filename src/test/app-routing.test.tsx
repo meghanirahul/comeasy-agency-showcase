@@ -3,6 +3,7 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
+import { getServicePage } from "@/data/services";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
@@ -21,5 +22,23 @@ describe("App routing", () => {
     const matches = router.matchRoutes("/privacy");
 
     expect(matches.at(-1)?.routeId).toBe("/privacy");
+  });
+
+  it("matches the published Functions service page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/services/shopify-functions-checkout");
+
+    expect(matches.at(-1)?.routeId).toBe("/services/$slug");
+    expect(getServicePage("shopify-functions-checkout")?.h1).toBe("Shopify Functions and checkout engineering");
+  });
+
+  it("does not resolve an unknown service slug to a service page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/services/does-not-exist");
+
+    expect(matches.at(-1)?.routeId).toBe("/services/$slug");
+    expect(getServicePage("does-not-exist")).toBeUndefined();
   });
 });

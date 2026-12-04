@@ -5,6 +5,10 @@ export const platforms=['Shopify','WordPress or WooCommerce','PrestaShop','Magen
 export const timelines=['As soon as possible','Within 1 to 3 months','In 3 to 6 months','Just exploring'] as const;
 export const budgets=['Under 5,000','5,000 to 15,000','15,000 to 40,000','40,000 and above','Not sure yet'] as const;
 
+export function projectTypeFromQuery(value:string|undefined){
+  return value==='functions-checkout'?'Functions or checkout logic' as const:undefined;
+}
+
 const optionalChoice=(choices:readonly [string,...string[]])=>z.union([z.literal(''),z.enum(choices)]);
 export const briefSchema=z.object({
   name:z.string().trim().min(1,'Please enter your name.').max(100),

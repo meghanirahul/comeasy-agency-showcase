@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {briefSchema,projectBriefPayload} from '@/lib/project-brief';
+import {briefSchema,projectBriefPayload,projectTypeFromQuery} from '@/lib/project-brief';
 
 const brief={name:'Test Visitor',email:'test@example.com',company:'Test company',store:'https://example.com',service:'Custom Shopify app' as const,platform:'Shopify',timeline:'Within 1 to 3 months',budget:'5,000 to 15,000',message:'A custom app requirement.',agency:false,_honey:''};
 
@@ -27,5 +27,12 @@ describe('Project brief',()=>{
   });
   it('rejects executable website URLs',()=>{
     expect(briefSchema.safeParse({...brief,store:'javascript:alert(1)'}).success).toBe(false);
+  });
+  it('maps the Functions service query to its project type',()=>{
+    expect(projectTypeFromQuery('functions-checkout')).toBe('Functions or checkout logic');
+  });
+  it('ignores unknown and missing service query values',()=>{
+    expect(projectTypeFromQuery('unknown-service')).toBeUndefined();
+    expect(projectTypeFromQuery(undefined)).toBeUndefined();
   });
 });
