@@ -16,3 +16,5 @@
 - [x] Update How we work, the closing CTA and footer copy; verify semantics and four screen widths.
 - [x] Add the reusable service-page template and Functions page, index link, sitemap entry and contact preselection; verify routing, metadata, FAQ keyboard use and four screen widths.
 - [x] Publish the five remaining service pages, link all six capability rows, support project proof items and all six contact preselections; verify content, routing, metadata and responsive layouts.
+
+- [x] Remove only the homepage team section; verify bottom layouts at 1440/390, About team, server metadata and tests.
