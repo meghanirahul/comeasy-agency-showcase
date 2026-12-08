@@ -14,4 +14,5 @@
 - [x] Migrate the existing app privacy policy to /privacy, link it in the footer and sitemap, and verify it.
 - [x] Update the contact project brief and verify mocked delivery states, keyboard use and four screen widths.
 - [x] Update How we work, the closing CTA and footer copy; verify semantics and four screen widths.
-- [ ] Add the reusable service-page template and Functions page, index link, sitemap entry and contact preselection; verify routing, metadata, FAQ keyboard use and four screen widths.
+- [x] Add the reusable service-page template and Functions page, index link, sitemap entry and contact preselection; verify routing, metadata, FAQ keyboard use and four screen widths.
+- [x] Publish the five remaining service pages, link all six capability rows, support project proof items and all six contact preselections; verify content, routing, metadata and responsive layouts.

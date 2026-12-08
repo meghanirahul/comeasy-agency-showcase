@@ -28,11 +28,19 @@ describe('Project brief',()=>{
   it('rejects executable website URLs',()=>{
     expect(briefSchema.safeParse({...brief,store:'javascript:alert(1)'}).success).toBe(false);
   });
-  it('maps the Functions service query to its project type',()=>{
-    expect(projectTypeFromQuery('functions-checkout')).toBe('Functions or checkout logic');
+  it('maps every service query to its project type',()=>{
+    expect(Object.fromEntries(['functions-checkout','custom-app','store-build','integration','migration','performance'].map(type=>[type,projectTypeFromQuery(type)]))).toEqual({
+      'functions-checkout':'Functions or checkout logic',
+      'custom-app':'Custom Shopify app',
+      'store-build':'Store or storefront build',
+      integration:'Integration or automation',
+      migration:'Migration to Shopify',
+      performance:'Performance, conversion or SEO',
+    });
   });
   it('ignores unknown and missing service query values',()=>{
     expect(projectTypeFromQuery('unknown-service')).toBeUndefined();
+    expect(projectTypeFromQuery('toString')).toBeUndefined();
     expect(projectTypeFromQuery(undefined)).toBeUndefined();
   });
 });

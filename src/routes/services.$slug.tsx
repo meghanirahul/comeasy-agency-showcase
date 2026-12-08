@@ -1,8 +1,9 @@
 import { createFileRoute, Link, notFound, useRouter, type ErrorComponentProps } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
-import { CTA, PageHeading, metadata } from '@/components/agency';
+import { AttributionLabel, CTA, PageHeading, metadata } from '@/components/agency';
 import { FAQAccordion } from '@/components/primitives';
 import { Button } from '@/components/ui/button';
+import { publishedProjects } from '@/data/projects';
 import { getServicePage } from '@/data/services';
 import { absoluteUrl, SITE_URL } from '@/lib/site';
 
@@ -74,15 +75,27 @@ function ServicePage() {
     <PageHeading label={page.label} title={page.h1} description={page.lead} />
     <div className="container service-detail">
       <article className="service-content">
-        {page.sections.map((section) => <section className="service-section" key={section.heading}>
+        {page.sections.filter((section) => !section.items || section.items.some((item) => !('projectSlug' in item) || publishedProjects.some((project) => project.slug === item.projectSlug && !project.externalOnly))).map((section) => <section className="service-section" key={section.heading}>
           <h2>{section.heading}</h2>
           {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
-          {section.items && <div className="service-production">{section.items.map((item) => <div className="service-production-item" key={item.title}>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-            <a href={item.href} target="_blank" rel="noopener noreferrer">View {item.title} on the Shopify App Store <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
-          </div>)}</div>}
+          {section.items && <div className="service-production">{section.items.map((item) => {
+            if ('projectSlug' in item) {
+              const project = publishedProjects.find((candidate) => candidate.slug === item.projectSlug && !candidate.externalOnly);
+              if (!project) return null;
+              return <div className="service-production-item" key={project.slug}>
+                <AttributionLabel type={project.attribution} />
+                <h3>{project.name}</h3>
+                <p>{project.summary ?? project.paragraphs.at(-1)}</p>
+                <Link to="/work/$slug" params={{ slug: project.slug }}>Read the case study <ArrowUpRight aria-hidden="true" /></Link>
+              </div>;
+            }
+            return <div className="service-production-item" key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">View {item.title} on the Shopify App Store <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
+            </div>;
+          })}</div>}
           {section.note && <p className="service-plan-note">{section.note.replace('{checkedOn}', page.checkedOn ?? '')}</p>}
         </section>)}
         <section className="service-section service-faq">

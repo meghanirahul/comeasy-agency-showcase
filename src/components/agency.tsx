@@ -3,7 +3,6 @@ import { ArrowUpRight, Menu, X, ShoppingBag } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { contact, type Project } from '@/data/projects';
-import { servicePages } from '@/data/services';
 import { Tag } from '@/components/primitives';
 import { SITE_NAME, DEFAULT_OG_IMAGE, absoluteUrl } from '@/lib/site';
 import founder from '@/assets/founder.png';
@@ -68,12 +67,20 @@ export function Header() {
 export function Footer() { return <footer className="footer"><div className="container"><div className="footer-main"><div className="footer-brand"><Brand/><p className="footer-description">A Shopify engineering studio in Surat, India, working with brands and agencies worldwide.</p></div><div className="footer-links"><strong>Explore</strong><Link to="/services">Services</Link><Link to="/work">Our work</Link><Link to="/about">Our team</Link><Link to="/contact">Contact</Link></div><div className="footer-links"><strong>Start a conversation</strong><a href={`mailto:${contact.email}`}>Email us <ArrowUpRight className="inline size-3"/></a><a href={`https://wa.me/${contact.telephone.replace('+','')}`} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight className="inline size-3"/></a><span>Surat, India · Working globally</span></div></div><div className="footer-bottom"><span className="footer-legal"><span>© 2026 Comeasy. All rights reserved.</span><Link to="/privacy">Privacy policy</Link></span><span>Shopify engineering studio.</span></div></div></footer>; }
 export function CTA({heading="Have a Shopify requirement that a theme or an app can't cover?",description='Send a short brief. We reply by email.',buttonLabel='Start a project brief',to='/contact',search}:{heading?:React.ReactNode;description?:string;buttonLabel?:string;to?:'/contact'|'/work'|'/services'|'/about';search?:{type:string}}) { return <section className="cta-band"><div className="container cta-inner"><div><h2>{heading}</h2><p>{description}</p></div><Button asChild variant="ink" size="lg"><Link to={to} {...(search?{search}:{})}>{buttonLabel} <ArrowUpRight/></Link></Button></div></section>; }
 export function SectionHeading({number,label,title,children}:{number:string;label:string;title:string;children?:React.ReactNode}) { return <div className="section-heading"><div><div className="eyebrow"><span className="section-number">{number} /</span>{label}</div><h2>{title}</h2></div>{children}</div>; }
+const serviceSlugs:Record<string,string>={
+ 'Store and storefront engineering':'shopify-store-development',
+ 'Custom Shopify apps':'custom-shopify-apps',
+ 'Functions and checkout':'shopify-functions-checkout',
+ 'Integrations and automation':'shopify-integrations-automation',
+ 'Migration and data':'shopify-migration',
+ 'Performance, conversion and SEO':'shopify-performance-conversion-seo',
+};
 export function ServiceGrid({ headingLevel: Heading = 'h3' }: { headingLevel?: 'h2' | 'h3' }) {
  return <><ol className="service-index">{services.map((service, i) => {
-  const page=servicePages.find(page=>page.navTitle===service.title);
+  const slug=serviceSlugs[service.title];
   return <li className="service-row" key={service.title}>
    <span className="service-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-   <div className="service-copy"><Heading>{service.title}</Heading><p>{service.description}</p>{page&&<Link to="/services/$slug" params={{slug:page.slug}} className="service-read-more" aria-label={`${service.title}: read more`}>Read more</Link>}{service.proof && <p className="service-proof">{service.proof.label}{service.proof.links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<span className="sr-only"> (opens in a new tab)</span></a>)}</p>}</div>
+   <div className="service-copy"><Heading>{service.title}</Heading><p>{service.description}</p>{slug&&<Link to="/services/$slug" params={{slug}} className="service-read-more" aria-label={`${service.title}: read more`}>Read more</Link>}{service.proof && <p className="service-proof">{service.proof.label}{service.proof.links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<span className="sr-only"> (opens in a new tab)</span></a>)}</p>}</div>
    <div className="service-tags">{service.tags.map(tag => <Tag key={tag}>{tag}</Tag>)}</div>
   </li>;
  })}</ol><div className="service-audit"><p>Not sure where to start? A Shopify technical audit is a good first step.</p><Button asChild variant="outline"><Link to="/contact">Request an audit</Link></Button></div></>;
